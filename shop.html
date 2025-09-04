@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nox_X Flower Boutique - Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart {
+      border: 2px solid #ff4da6;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 500px;
+      background: #fff0f6;
+    }
+    .cart h3 {
+      color: black;
+    }
+    .cart ul {
+      list-style: none;
+      padding: 0;
+    }
+    .cart ul li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌸 Nox_X  Flower Boutique 🌸</h1>
+    <p>Shop Our Elegant Satin Flowers</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="payment.html">payment</a>
+  </nav>
+(<script src="cart.js" defer></script>)
+  <div class="container">
+    <h2>Our Flowers</h2>
+
+    <div class="product">
+      <h3>10 Stems - R190</h3>
+      <button class="btn" onclick="addToCart('10 Stems', 190)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>15 Stems - R230</h3>
+      <button class="btn" onclick="addToCart('15 Stems', 230)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>25 Stems - R340</h3>
+      <button class="btn" onclick="addToCart('25 Stems', 340)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>30 Stems - R420</h3>
+      <button class="btn" onclick="addToCart('30 Stems', 420)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>30 Stems (Luxury) - R430</h3>
+      <button class="btn" onclick="addToCart('30 Stems Luxury', 430)">Add to Cart</button>
+    </div>
+
+    <h2>✨ Add-ons</h2>
+
+    <div class="product">
+      <h3>Birthday Topper - R30</h3>
+      <button class="btn" onclick="addToCart('Birthday Topper', 30)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Crown - R17</h3>
+      <button class="btn" onclick="addToCart('Crown', 17)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Glitter - R20</h3>
+      <button class="btn" onclick="addToCart('Glitter', 20)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Butterflies - R21</h3>
+      <button class="btn" onclick="addToCart('Butterflies', 21)">Add to Cart</button>
+    </div>
+
+    <!-- Cart Section -->
+    <div class="cart">
+      <h3>🛒 Your Cart</h3>
+      <ul id="cart-items"></ul>
+      <p><strong>Total: R<span id="cart-total">0</span></strong></p>
+      <button class="btn" onclick="checkout()">Order Now via WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Nox_X Boutique | Designed with 💖</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(product, price) {
+      cart.push({ product, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      let cartList = document.getElementById("cart-items");
+      let total = 0;
+      cartList.innerHTML = "";
+      cart.forEach((item, index) => {
+        cartList.innerHTML += `<li>${item.product} - R${item.price}</li>`;
+        total += item.price;
+      });
+      document.getElementById("cart-total").innerText = total;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      let message = "Hello! I'd like to order:\n";
+      let total = 0;
+      cart.forEach(item => {
+        message += `- ${item.product} (R${item.price})\n`;
+        total += item.price;
+      });
+      message += `\nTotal: R${total}`;
+      
+      // Replace with your WhatsApp number
+      let phoneNumber = "27716464347"; 
+      let url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
+
+
+
+
